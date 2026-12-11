@@ -1,4 +1,3 @@
-"""Automated tests for the penguin ETL pipeline."""
 
 import numpy as np
 import pandas as pd
@@ -10,7 +9,6 @@ EXPECTED = "data/expected_summary.csv"
 
 
 def test_extract():
-    """The 11-row sample loads with all 8 original columns."""
     df = extract(SAMPLE)
     assert len(df) == 11
     assert list(df.columns) == [
@@ -21,7 +19,7 @@ def test_extract():
 
 
 def test_clean():
-    """Two identical rows become one; 3750 g becomes 3.75 kg; grams become integers."""
+    """Two identical rows become one; e.g 3750 g becomes 3.75 kg; grams become integers."""
     df = pd.DataFrame({
         "species": ["Adelie", "Adelie", "Gentoo"],
         "island": ["Torgersen", "Torgersen", "Biscoe"],
@@ -35,7 +33,7 @@ def test_clean():
 
 
 def test_summarize():
-    """Masses 3.0 and 4.0 kg in one group average to 3.5 with count 2."""
+    """Two masses 3.0 and 4.0 kg in one group average to 3.5 with a count of 2."""
     df = pd.DataFrame({
         "species": ["Adelie", "Adelie"],
         "island": ["Dream", "Dream"],
@@ -47,7 +45,7 @@ def test_summarize():
 
 
 def test_missing_data():
-    """A row with NaN mass is rejected and counted; a row with NaN sex stays."""
+    """A row with NaN mass is rejected and counted. A row with NaN sex stays because it does not matter for the summary."""
     df = pd.DataFrame({
         "species": ["Adelie", "Adelie", "Adelie"],
         "island": ["Torgersen", "Torgersen", "Torgersen"],
@@ -73,7 +71,7 @@ def test_load(tmp_path):
 
 
 def test_full(tmp_path):
-    """Running extract -> transform -> load on the sample reproduces expected_summary.csv."""
+    """Runs extract -> transform -> load on the sample creates expected_summary.csv."""
     out_file = tmp_path / "penguin_summary.csv"
     main(SAMPLE, out_file)
     actual = pd.read_csv(out_file)

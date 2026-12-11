@@ -6,7 +6,6 @@ import time
 
 
 def extract(input_path):
-    """Reads the penguin CSV file and return it as a DataFrame."""
     return pd.read_csv(input_path)
 
 def clean(df):
@@ -15,12 +14,11 @@ def clean(df):
     Returns the cleaned DataFrame and the number of rows rejected for missing mass.
     """
     rows_before = len(df)
-    df = df.dropna(subset=["body_mass_g"])           # only mass matters; NA sex is fine
+    df = df.dropna(subset=["body_mass_g"])
     rejected = rows_before - len(df)
-
     df = df.drop_duplicates()
-    df = df.astype({"body_mass_g": int})             # float -> int now that NaN is gone
-    df = df.assign(body_mass_kg=df["body_mass_g"] / 1000)
+    df = df.astype({"body_mass_g": int})             # converts float to an int
+    df = df.assign(body_mass_kg=df["body_mass_g"] / 1000)  # converts g to kg
     return df, rejected
 
 
@@ -35,12 +33,12 @@ def summarize(df):
 
 
 def transform(df):
-    """Run cleaning and summarizing. Returns (summary DataFrame, rejected count)."""
+    """Run cleaning and summarizing. Returns (summary DataFrame, rejected count) in that format."""
     cleaned, rejected = clean(df)
     return summarize(cleaned), rejected
 
 def load(summary, output_path):
-    """Write the summary to CSV, creating the output folder if needed."""
+    """Writes the summary to CSV, creating the output folder if not already exists."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     summary.to_csv(output_path, index=False)
@@ -49,7 +47,7 @@ def load(summary, output_path):
 
 def main(input_path="data/penguins_sample.csv",
          output_path="output/penguin_summary.csv"):
-    """Run the full pipeline and print run metrics."""
+    """Runs the full pipeline and print the EC metrics."""
     start = time.perf_counter()
 
     raw = extract(input_path)
