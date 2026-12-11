@@ -9,3 +9,5 @@ Choose a dataset and build a pipeline that extracts data, transforms it, and loa
 docker run --rm -v "$(pwd)/output:/app/output" ghcr.io/thestickm0/penguin-etl:v1.0.0
 ```
 
+
+![alt text](image.png)
